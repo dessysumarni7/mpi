@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Gaya di Sekitar Kita — Pembelajaran Interaktif IPAS Kelas 4 SD</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --on-tertiary: #2e1a28;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic & Lab surface tokens */
+      --positive: #166534;
+      --positive-bg: #dcfce7;
+      --warning: #92400e;
+      --warning-bg: #fef3c7;
+      --error-bg: #fee2e2;
+      --focus: var(--primary);
+
+      /* Illustration tokens */
+      --surface-ice: #d9f3fc;
+      --surface-ceramic: #f2e8f2;
+      --surface-asphalt: #524550;
+      --surface-grass: #bbf7d0;
+      --wood-fill: #c9884f;
+      --metal-fill: #64748b;
+      --magnet-north: #c2207f;
+      --magnet-south: #7c52aa;
+      --sky-backdrop: #e6f6fc;
+      --ground-fill: #e8d5e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(22 101 52 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker-grape {
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-md);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero & Smartboard Nav */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .progress-pill-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      line-height: 1.05;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Smartboard Touch Jump Navigation */
+    .smartboard-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+    }
+
+    .nav-pill-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill-primary:hover {
+      background: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .concept-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .concept-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .concept-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Touch-Friendly Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .chip-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover { transform: var(--pop-scale); }
+    .chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Lab Stages & Readouts */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-badge.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .stage-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+
+    .sim-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .readout-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .readout-num {
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .feedback-banner {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .feedback-banner.success {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-banner.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .feedback-banner.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Lollipop chart for Friction Lab */
+    .lollipop-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lollipop-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) 72px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .lollipop-track {
+      height: 18px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      position: relative;
+      overflow: hidden;
+    }
+    .lollipop-bar {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .lollipop-row:nth-child(2) .lollipop-bar { background: var(--data-2); }
+    .lollipop-row:nth-child(3) .lollipop-bar { background: var(--data-3); }
+    .lollipop-row:nth-child(4) .lollipop-bar { background: var(--data-4); }
+
+    /* Magnet Sorter Grid */
+    .sorter-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .sort-item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 92px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      font-weight: 700;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .sort-item-btn:hover:not(:disabled) { transform: var(--lift); }
+    .sort-item-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--pop-scale);
+    }
+    .sort-item-btn.sorted-ok {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .bin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .bin-btn {
+      min-height: 112px;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 3px dashed var(--outline);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .bin-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .bin-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .mini-tag {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Slingshot interactive surface */
+    .slingshot-stage {
+      touch-action: none;
+      cursor: grab;
+    }
+    .slingshot-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Fact list & comparison table */
+    .fact-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fact-list li {
+      color: var(--on-surface);
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 72px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 680px) {
+      .bin-grid { grid-template-columns: 1fr; }
+      .lollipop-row { grid-template-columns: 110px minmax(0, 1fr) 60px; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .hero-panel, .card, .lab-panel, .quiz-card { padding: var(--space-lg); }
+      .stat-row { grid-template-columns: 1fr; }
+      .bin-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & SMARTBOARD QUICK-JUMP NAVIGATION -->
+    <header class="hero-panel">
+      <div class="hero-top">
+        <div>
+          <span class="kicker">IPAS Kelas 4 SD · Bab 3 · Kurikulum Merdeka</span>
+          <h1 class="display">Gaya di <em>Sekitar</em> Kita</h1>
+          <p>
+            Setiap kali kita menendang bola, menarik ketapel, menempelkan magnet, atau melihat buah jatuh dari pohonnya, ada <strong>gaya</strong> yang bekerja. Jelajahi keempat jenis gaya berikut lewat simulasi sentuh langsung di papan interaktif.
+          </p>
+        </div>
+
+        <div class="progress-pill-box">
+          <div class="progress-label-row">
+            <span>Progres Eksperimen Kelas</span>
+            <span id="lab-progress-text">0 / 4 Lab Selesai</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="lab-progress-bar-wrap">
+            <div class="progress-fill" id="lab-progress-fill"></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-card">
+              <span class="stat-value">4</span>
+              <span class="stat-caption">Topik Inti</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-magnet-score">0/8</span>
+              <span class="stat-caption">Pilah Magnet</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-quiz-score">0/8</span>
+              <span class="stat-caption">Skor Kuis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Topik Smartboard" class="smartboard-nav">
+        <a href="#topik-1" class="nav-pill">
+          <i data-lucide="disc" aria-hidden="true"></i>
+          <span>1. Gaya Otot &amp; Gesek</span>
+        </a>
+        <a href="#topik-2" class="nav-pill">
+          <i data-lucide="magnet" aria-hidden="true"></i>
+          <span>2. Magnet Ajaib</span>
+        </a>
+        <a href="#topik-3" class="nav-pill">
+          <i data-lucide="move-diagonal" aria-hidden="true"></i>
+          <span>3. Benda Elastis</span>
+        </a>
+        <a href="#topik-4" class="nav-pill">
+          <i data-lucide="arrow-down-circle" aria-hidden="true"></i>
+          <span>4. Gravitasi Bumi</span>
+        </a>
+        <a href="#kuis-tantangan" class="nav-pill nav-pill-primary">
+          <i data-lucide="trophy" aria-hidden="true"></i>
+          <span>Kuis Tantangan (8 Soal)</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- PENGANTAR KONSEP -->
+    <section aria-labelledby="judul-pengantar" class="reveal">
+      <span class="kicker kicker-grape">Pengantar Konsep</span>
+      <h2 id="judul-pengantar">Gaya adalah tarikan atau dorongan yang menggerakkan benda</h2>
+      <p>
+        Dalam aktivitas sehari-hari seperti membuka pintu, menarik mainan dengan tali, atau membentuk plastisin, kita sebenarnya sedang memberikan gaya. Selain membuat benda diam menjadi bergerak, gaya juga memiliki tiga pengaruh penting terhadap benda:
+      </p>
+      <div class="card-grid">
+        <article class="concept-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="42" width="52" height="8" rx="4" fill="var(--outline-variant)" />
+            <circle cx="20" cy="30" r="12" fill="var(--primary)" />
+            <path d="M36 30 H54 M48 24 L55 30 L48 36" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <h3>1. Membuat benda diam bergerak</h3>
+          <p class="muted">Contohnya bola yang ditendang, kontainer berat yang didorong, atau meja yang ditarik.</p>
+        </article>
+        <article class="concept-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="11" fill="var(--tertiary)" />
+            <path d="M10 44 Q24 34 32 32 Q42 18 54 14" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M46 12 L55 14 L50 22" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <h3>2. Mengubah arah gerak benda</h3>
+          <p class="muted">Bola yang melaju lurus akan berbelok arah saat dipantulkan atau ditendang ke sisi lain.</p>
+        </article>
+        <article class="concept-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="36" rx="20" ry="11" fill="var(--secondary)" />
+            <path d="M32 10 V22 M26 17 L32 23 L38 17" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <h3>3. Mengubah bentuk benda</h3>
+          <p class="muted">Plastisin atau tanah liat yang ditekan dengan tangan akan berubah bentuk sesuai dorongan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOPIK 1: GAYA OTOT & GAYA GESEK -->
+    <section id="topik-1" aria-labelledby="judul-topik-1" class="reveal">
+      <div class="split-grid">
+        <article class="card">
+          <div>
+            <span class="kicker">Topik 1 · Gaya Otot &amp; Gaya Gesek</span>
+            <h2 id="judul-topik-1">Permukaan kasar memperbesar gaya gesek dan memperlambat gerak</h2>
+          </div>
+          <p>
+            Saat kita mendorong, menarik, atau mengangkat benda—seperti memindahkan tumpukan batu bata dengan tangan atau troli—kita memakai <strong>gaya otot</strong> yang dihasilkan oleh otot tubuh manusia atau hewan. Menggunakan alat bantu seperti <strong>troli barang</strong> membuat pemindahan beban lebih mudah, efektif, dan efisien.
+          </p>
+          <p>
+            Ketika dua permukaan benda saling bersentuhan, muncullah <strong>gaya gesek</strong> yang arahnya selalu <strong>berlawanan</strong> dengan arah gerak benda. Besar kecilnya gaya gesek dipengaruhi oleh tiga hal:
+          </p>
+          <ul class="fact-list">
+            <li><strong>Kasar atau licinnya permukaan:</strong> Permukaan kasar memberi gaya gesek besar sehingga gerak benda melambat; permukaan licin memberi gaya gesek kecil sehingga benda melaju cepat.</li>
+            <li><strong>Luas permukaan yang bergesekan:</strong> Semakin luas permukaan yang bergesekan, semakin besar gaya geseknya.</li>
+            <li><strong>Berat benda:</strong> Benda yang lebih berat memperbesar gaya gesek terhadap lantai atau jalan.</li>
+          </ul>
+          <div class="feedback-banner">
+            <i data-lucide="lightbulb" aria-hidden="true"></i>
+            <span>Penerapan: Ban kendaraan diberi <strong>alur</strong> untuk memperbesar gesekan agar tidak tergelincir, sedangkan roda pagar diberi <strong>oli pelumas</strong> untuk memperkecil gesekan agar mudah didorong.</span>
+          </div>
+        </article>
+
+        <!-- SIMULASI 1: UJI GESEKAN BOLA -->
+        <div class="lab-panel" id="lab-gesek">
+          <div class="lab-header">
+            <div>
+              <span class="kicker kicker-grape">Lab Eksperimen 1</span>
+              <h3>Simulasi Uji Gesekan Bola di Berbagai Permukaan</h3>
+            </div>
+            <span class="status-badge" id="badge-lab-1">Belum Diuji</span>
+          </div>
+
+          <div class="chip-group">
+            <span class="control-label">1. Pilih Permukaan Lintasan</span>
+            <div class="chip-row" role="group" aria-label="Pilih Permukaan Lintasan">
+              <button type="button" class="chip" data-surface="ice" aria-pressed="true" onclick="setFrictionSurface('ice', this)">Es Licin</button>
+              <button type="button" class="chip" data-surface="ceramic" aria-pressed="false" onclick="setFrictionSurface('ceramic', this)">Keramik Halus</button>
+              <button type="button" class="chip" data-surface="asphalt" aria-pressed="false" onclick="setFrictionSurface('asphalt', this)">Aspal Jalan</button>
+              <button type="button" class="chip" data-surface="grass" aria-pressed="false" onclick="setFrictionSurface('grass', this)">Rumput Kasar</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <div class="chip-group">
+              <span class="control-label">2. Gaya Dorong Otot</span>
+              <div class="chip-row" role="group" aria-label="Pilih Gaya Dorong">
+                <button type="button" class="chip" data-push="low" aria-pressed="false" onclick="setFrictionPush('low', this)">Pelan</button>
+                <button type="button" class="chip" data-push="med" aria-pressed="true" onclick="setFrictionPush('med', this)">Sedang</button>
+                <button type="button" class="chip" data-push="high" aria-pressed="false" onclick="setFrictionPush('high', this)">Kuat</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <span class="control-label">3. Berat Bola</span>
+              <div class="chip-row" role="group" aria-label="Pilih Berat Bola">
+                <button type="button" class="chip" data-weight="light" aria-pressed="true" onclick="setFrictionWeight('light', this)">Ringan</button>
+                <button type="button" class="chip" data-weight="heavy" aria-pressed="false" onclick="setFrictionWeight('heavy', this)">Berat</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <svg id="friction-svg" class="sim-svg" viewBox="0 0 640 190" role="img" aria-label="Simulasi lintasan bola dan gaya gesek">
+              <!-- Sky & backdrop -->
+              <rect x="0" y="0" width="640" height="125" rx="14" fill="var(--surface-container-low)" />
+              <!-- Distance ruler ticks -->
+              <line x1="40" y1="125" x2="600" y2="125" stroke="var(--outline)" stroke-width="2" />
+              <g font-size="12" font-weight="700" fill="var(--on-surface-variant)">
+                <text x="40" y="172">0 m</text>
+                <text x="175" y="172">5 m</text>
+                <text x="310" y="172">10 m</text>
+                <text x="445" y="172">15 m</text>
+                <text x="580" y="172">20 m</text>
+              </g>
+              <!-- Surface Track -->
+              <rect id="friction-track-bg" x="20" y="125" width="600" height="28" rx="8" fill="var(--surface-ice)" />
+              <g id="friction-texture" opacity="0.55"></g>
+
+              <!-- Force Vectors -->
+              <g id="friction-vectors" transform="translate(82, 98)">
+                <line id="vec-push-line" x1="22" y1="0" x2="72" y2="0" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" />
+                <polygon id="vec-push-head" points="72,-7 86,0 72,7" fill="var(--tertiary)" />
+                <text id="vec-push-label" x="28" y="-12" font-size="11" font-weight="800" fill="var(--on-surface)">Gaya Dorong</text>
+
+                <line id="vec-drag-line" x1="-22" y1="14" x2="-42" y2="14" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+                <polygon id="vec-drag-head" points="-42,7 -56,14 -42,21" fill="var(--primary)" />
+                <text id="vec-drag-label" x="-48" y="3" font-size="11" font-weight="800" fill="var(--primary)">Gesek</text>
+              </g>
+
+              <!-- Rolling Ball -->
+              <g id="friction-ball" transform="translate(82, 102)">
+                <circle id="friction-ball-body" cx="0" cy="0" r="21" fill="var(--primary)" />
+                <circle cx="-6" cy="-7" r="5" fill="var(--surface-container-low)" opacity="0.45" />
+                <line id="friction-ball-spoke" x1="0" y1="-16" x2="0" y2="16" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-push-ball" onclick="runFrictionSim()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>Dorong Bola!</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetFrictionSim()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Ulangi Posisi</span>
+            </button>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="control-label">Jarak Tempuh</span>
+              <span class="readout-num" id="friction-dist-val">0,0 m</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Waktu Berhenti</span>
+              <span class="readout-num" id="friction-time-val">0,0 dtk</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Tingkat Gesekan</span>
+              <span class="readout-num" id="friction-level-val">Sangat Kecil</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="control-label">Perbandingan Jarak Tempuh Tiap Permukaan (Hasil Uji)</span>
+            <div class="lollipop-list" id="friction-chart">
+              <div class="lollipop-row">
+                <span>Es Licin</span>
+                <div class="lollipop-track"><div class="lollipop-bar" id="bar-ice" style="width: 0%"></div></div>
+                <span id="val-ice">—</span>
+              </div>
+              <div class="lollipop-row">
+                <span>Keramik Halus</span>
+                <div class="lollipop-track"><div class="lollipop-bar" id="bar-ceramic" style="width: 0%"></div></div>
+                <span id="val-ceramic">—</span>
+              </div>
+              <div class="lollipop-row">
+                <span>Aspal Jalan</span>
+                <div class="lollipop-track"><div class="lollipop-bar" id="bar-asphalt" style="width: 0%"></div></div>
+                <span id="val-asphalt">—</span>
+              </div>
+              <div class="lollipop-row">
+                <span>Rumput Kasar</span>
+                <div class="lollipop-track"><div class="lollipop-bar" id="bar-grass" style="width: 0%"></div></div>
+                <span id="val-grass">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="friction-feedback">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <span>Pilih permukaan lintasan lalu sentuh tombol <strong>Dorong Bola!</strong> untuk mengamati pengaruh gaya gesek.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIK 2: MAGNET BENDA AJAIB -->
+    <section id="topik-2" aria-labelledby="judul-topik-2" class="reveal">
+      <div class="card card-grape">
+        <div>
+          <span class="kicker">Topik 2 · Magnet, Sebuah Benda yang Ajaib</span>
+          <h2 id="judul-topik-2">Magnet menarik benda logam tertentu dan berinteraksi lewat dua kutubnya</h2>
+        </div>
+        <div class="split-grid">
+          <div>
+            <p>
+              Magnet selalu memiliki dua kutub: <strong>Kutub Utara (U)</strong> dan <strong>Kutub Selatan (S)</strong>. Kekuatan magnet paling besar berada di bagian <strong>ujung (kutub-kutubnya)</strong>.
+            </p>
+            <ul class="fact-list">
+              <li><strong>Tarik-menarik:</strong> Terjadi saat dua kutub berbeda (U dengan S) didekatkan, atau saat magnet didekatkan dengan benda besi/baja.</li>
+              <li><strong>Tolak-menolak:</strong> Terjadi saat dua kutub yang sama (U dengan U, atau S dengan S) didekatkan.</li>
+              <li><strong>Benda Magnetis vs Non-Magnetis:</strong> Benda dari besi, baja, nikel, dan kobalt dapat ditarik magnet; sedangkan plastik, kayu, karet, dan kertas tidak dapat ditarik.</li>
+              <li><strong>Bumi &amp; Teknologi:</strong> Bumi adalah magnet raksasa sehingga jarum kompas selalu mengarah ke kutub Bumi. Magnet juga digunakan pada tutup lemari es, pengunci kotak pensil, kereta cepat maglev, dan <strong>derek elektromagnetik</strong> pengangkut besi tua.</li>
+            </ul>
+          </div>
+          <div class="stage-box">
+            <span class="control-label">Cara Kerja Derek Elektromagnetik Pengangkut Besi Tua</span>
+            <ol class="fact-list" style="margin-top: var(--space-sm);">
+              <li><strong>Langkah 1:</strong> Derek menggunakan elektromagnet yang dialiri arus listrik kuat.</li>
+              <li><strong>Langkah 2:</strong> Besi tua dan baja menempel kuat pada derek selama arus listrik terus mengalir.</li>
+              <li><strong>Langkah 3:</strong> Saat arus listrik dimatikan, sifat kemagnetan hilang sehingga besi tua terlepas.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <!-- SIMULASI 2A: UJI KUTUB MAGNET -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <span class="kicker kicker-grape">Lab Eksperimen 2A</span>
+              <h3>Uji Kutub Magnet</h3>
+            </div>
+            <span class="status-badge" id="badge-lab-2a">Belum Diuji</span>
+          </div>
+
+          <div class="stage-box">
+            <svg id="magnet-pole-svg" class="sim-svg" viewBox="0 0 480 150" role="img" aria-label="Simulasi interaksi dua kutub magnet">
+              <!-- Magnetic field arcs (shown dynamically) -->
+              <g id="magnet-field-lines" opacity="0.35" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 5" fill="none">
+                <path d="M180 55 Q240 20 300 55" />
+                <path d="M180 95 Q240 130 300 95" />
+              </g>
+              <!-- Left Magnet -->
+              <g id="magnet-left" transform="translate(50, 50)">
+                <rect id="mag-l-half1" x="0" y="0" width="65" height="50" rx="8" fill="var(--magnet-south)" />
+                <rect id="mag-l-half2" x="65" y="0" width="65" height="50" rx="8" fill="var(--magnet-north)" />
+                <text id="mag-l-txt1" x="32" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-primary)">S</text>
+                <text id="mag-l-txt2" x="97" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-primary)">U</text>
+              </g>
+              <!-- Right Magnet -->
+              <g id="magnet-right" transform="translate(300, 50)">
+                <rect id="mag-r-half1" x="0" y="0" width="65" height="50" rx="8" fill="var(--magnet-south)" />
+                <rect id="mag-r-half2" x="65" y="0" width="65" height="50" rx="8" fill="var(--magnet-north)" />
+                <text id="mag-r-txt1" x="32" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-primary)">S</text>
+                <text id="mag-r-txt2" x="97" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-primary)">U</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-quiet" onclick="flipMagnet('left')">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Balik Magnet Kiri</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="flipMagnet('right')">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Balik Magnet Kanan</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="testMagnetPoles()">
+              <i data-lucide="zap" aria-hidden="true"></i>
+              <span>Dekatkan Magnet!</span>
+            </button>
+          </div>
+
+          <div class="feedback-banner" id="magnet-pole-feedback">
+            <i data-lucide="magnet" aria-hidden="true"></i>
+            <span>Kutub berhadapan: <strong>U</strong> dan <strong>S</strong>. Sentuh <strong>Dekatkan Magnet!</strong> untuk melihat hasilnya.</span>
+          </div>
+        </div>
+
+        <!-- SIMULASI 2B: PEMILAH BENDA MAGNETIS -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <span class="kicker kicker-grape">Lab Eksperimen 2B</span>
+              <h3>Pilah Benda Magnetis vs Non-Magnetis</h3>
+            </div>
+            <span class="status-badge" id="badge-lab-2b">0 / 8 Terpilah</span>
+          </div>
+
+          <p class="muted" style="margin:0;">
+            Langkah smartboard: <strong>1) Ketuk benda</strong> di bawah ini, lalu <strong>2) Ketuk keranjang</strong> Magnetis atau Non-Magnetis!
+          </p>
+
+          <div class="sorter-items" id="sorter-items-grid" role="group" aria-label="Daftar benda untuk dipilah">
+            <!-- Populated cleanly via JS -->
+          </div>
+
+          <div class="bin-grid">
+            <button type="button" class="bin-btn" onclick="placeInBin('magnetis')">
+              <i data-lucide="magnet" aria-hidden="true"></i>
+              <strong>Benda Magnetis</strong>
+              <span class="muted" style="font-size: var(--label-size);">Ditarik oleh magnet (besi / baja)</span>
+              <div class="bin-tags" id="bin-magnetis-tags"></div>
+            </button>
+            <button type="button" class="bin-btn" onclick="placeInBin('non-magnetis')">
+              <i data-lucide="ban" aria-hidden="true"></i>
+              <strong>Benda Non-Magnetis</strong>
+              <span class="muted" style="font-size: var(--label-size);">Tidak ditarik magnet (plastik, kayu, kertas)</span>
+              <div class="bin-tags" id="bin-non-tags"></div>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <div class="feedback-banner" id="sorter-feedback" style="flex: 1 1 260px;">
+              <i data-lucide="hand" aria-hidden="true"></i>
+              <span>Ketuk salah satu benda terlebih dahulu untuk mulai memilah.</span>
+            </div>
+            <button type="button" class="btn btn-quiet" onclick="resetMagnetSorter()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Ulangi Pilah</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIK 3: BENDA YANG ELASTIS (GAYA PEGAS) -->
+    <section id="topik-3" aria-labelledby="judul-topik-3" class="reveal">
+      <div class="split-grid">
+        <!-- SIMULASI 3: KETAPEL PEGAS -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <span class="kicker kicker-grape">Lab Eksperimen 3</span>
+              <h3>Simulasi Tarik &amp; Lontar Ketapel Elastis</h3>
+            </div>
+            <span class="status-badge" id="badge-lab-3">Belum Diuji</span>
+          </div>
+
+          <div class="chip-group">
+            <span class="control-label">Preset Kekuatan Tarikan Karet (Atau Tarik Langsung Peluru di Layar!)</span>
+            <div class="chip-row">
+              <button type="button" class="chip" data-pull="30" aria-pressed="false" onclick="setSlingshotPreset(30, this)">Tarikan Ringan (30%)</button>
+              <button type="button" class="chip" data-pull="65" aria-pressed="true" onclick="setSlingshotPreset(65, this)">Tarikan Sedang (65%)</button>
+              <button type="button" class="chip" data-pull="100" aria-pressed="false" onclick="setSlingshotPreset(100, this)">Tarikan Penuh (100%)</button>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <svg id="slingshot-svg" class="sim-svg slingshot-stage" viewBox="0 0 640 240" role="img" aria-label="Simulasi ketapel elastis dan target">
+              <!-- Ground -->
+              <rect x="0" y="195" width="640" height="45" rx="10" fill="var(--ground-fill)" />
+              <g font-size="11" font-weight="700" fill="var(--on-surface-variant)">
+                <text x="165" y="218">0 m</text>
+                <text x="300" y="218">4 m</text>
+                <text x="435" y="218">8 m</text>
+                <text x="570" y="218">12 m</text>
+              </g>
+
+              <!-- Target Cans -->
+              <g id="target-1" transform="translate(300, 155)">
+                <rect x="-14" y="0" width="28" height="40" rx="5" fill="var(--tertiary)" />
+                <text x="0" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">4m</text>
+              </g>
+              <g id="target-2" transform="translate(435, 145)">
+                <rect x="-16" y="0" width="32" height="50" rx="5" fill="var(--secondary)" />
+                <text x="0" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary)">8m</text>
+              </g>
+              <g id="target-3" transform="translate(570, 135)">
+                <rect x="-18" y="0" width="36" height="60" rx="5" fill="var(--primary)" />
+                <text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary)">12m</text>
+              </g>
+
+              <!-- Trajectory Preview Dots -->
+              <path id="slingshot-guide" d="" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity="0.6" />
+
+              <!-- Slingshot Wood Fork -->
+              <path d="M165 195 L165 148 L145 108 M165 148 L185 112" stroke="var(--wood-fill)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+              <!-- Elastic Rubber Bands -->
+              <line id="band-back" x1="145" y1="108" x2="100" y2="128" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+              <line id="band-front" x1="185" y1="112" x2="100" y2="128" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Projectile Ball -->
+              <circle id="slingshot-ball" cx="100" cy="128" r="15" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-launch-sling" onclick="launchSlingshot()">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Lepaskan Ketapel!</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetSlingshot()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Pasang Peluru Lagi</span>
+            </button>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="control-label">Regangan Karet</span>
+              <span class="readout-num" id="sling-stretch-val">65%</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Gaya Dorong Pegas</span>
+              <span class="readout-num" id="sling-force-val">13 N</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Jarak Lontar</span>
+              <span class="readout-num" id="sling-dist-val">—</span>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="slingshot-feedback">
+            <i data-lucide="move-diagonal" aria-hidden="true"></i>
+            <span>Sentuh &amp; geser peluru ke belakang atau pilih preset tarikan, lalu lepaskan untuk melihat gaya dorong pegas!</span>
+          </div>
+        </div>
+
+        <article class="card card-sky">
+          <div>
+            <span class="kicker">Topik 3 · Benda yang Elastis</span>
+            <h2 id="judul-topik-3">Benda elastis memanjang saat ditarik dan mendorong benda saat dilepaskan</h2>
+          </div>
+          <p>
+            <strong>Benda elastis</strong> adalah benda yang lentur, dapat mempertahankan bentuknya, dan kembali ke bentuk semula setelah diberi gaya. Saat kembali ke bentuk semula, benda elastis memberikan gaya dorong yang disebut <strong>gaya pegas</strong>.
+          </p>
+          <p>
+            Karena gaya dorong inilah gaya pegas dapat membuat benda diam menjadi bergerak—seperti peluru ketapel atau anak panah pada busur yang melesat cepat saat karet atau tali busur dilepaskan.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Karet elastis:</strong> Dipakai pada ketapel, tali pengikat, dan busur panah sederhana.</li>
+            <li><strong>Per (pegas logam):</strong> Contoh benda elastis selain karet yang ada di dalam <strong>pulpen mekanik</strong>, <strong>timbangan pegas</strong>, <strong>jok sepeda</strong>, dan <strong>kasur pegas (spring bed)</strong>.</li>
+          </ul>
+          <div class="feedback-banner">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Semakin jauh karet atau per diregangkan, semakin besar gaya dorong pegas yang dihasilkan saat dilepaskan.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOPIK 4: GAYA GRAVITASI BUMI -->
+    <section id="topik-4" aria-labelledby="judul-topik-4" class="reveal">
+      <div class="split-grid">
+        <article class="card">
+          <div>
+            <span class="kicker">Topik 4 · Gaya Gravitasi Bumi</span>
+            <h2 id="judul-topik-4">Gravitasi menarik benda ke inti Bumi, sedangkan udara menghambat benda lebar</h2>
+          </div>
+          <p>
+            Kita tidak melayang di udara dan tetap berdiri tegak di Bumi yang bulat karena adanya <strong>gaya gravitasi Bumi</strong>—gaya tarik tidak terlihat yang menarik seluruh benda menuju <strong>inti Bumi</strong>. Jika tidak ada gravitasi, manusia dan benda akan melayang tanpa arah, air laut tidak tetap di tempatnya, dan penerjun tidak dapat mendarat.
+          </p>
+          <p>
+            Gaya gravitasi juga menjaga atmosfer, Bulan, dan satelit tetap pada posisinya, serta dimanfaatkan manusia untuk mengalirkan air di rumah, sawah, atau kebun. Semakin jauh benda dari pusat Bumi (seperti di luar angkasa atau Bulan), pengaruh gravitasinya semakin kecil.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Massa benda tidak menentukan cepat lambat jatuh:</strong> Di ruang hampa tanpa udara, buah apel dan daun akan jatuh bersamaan.</li>
+            <li><strong>Hambatan udara &amp; luas permukaan:</strong> Benda berpermukaan luas (seperti daun lebar, kertas datar, atau parasut terbuka) mengalami hambatan udara lebih besar sehingga jatuhnya lebih lambat.</li>
+          </ul>
+        </article>
+
+        <!-- SIMULASI 4: LAB GRAVITASI & HAMBATAN UDARA -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <span class="kicker kicker-grape">Lab Eksperimen 4</span>
+              <h3>Simulasi Jatuh Bebas: Gravitasi &amp; Hambatan Udara</h3>
+            </div>
+            <span class="status-badge" id="badge-lab-4">Belum Diuji</span>
+          </div>
+
+          <div class="chip-group">
+            <span class="control-label">1. Pilih Pasangan Benda Uji</span>
+            <div class="chip-row">
+              <button type="button" class="chip" data-pair="apple-leaf" aria-pressed="true" onclick="setGravityPair('apple-leaf', this)">Apel vs Daun Lebar</button>
+              <button type="button" class="chip" data-pair="paper" aria-pressed="false" onclick="setGravityPair('paper', this)">Kertas Remas vs Kertas Datar</button>
+              <button type="button" class="chip" data-pair="chute" aria-pressed="false" onclick="setGravityPair('chute', this)">Tanpa Parasut vs Parasut Terbuka</button>
+            </div>
+          </div>
+
+          <div class="chip-group">
+            <span class="control-label">2. Kondisi Udara</span>
+            <div class="chip-row">
+              <button type="button" class="chip" data-env="air" aria-pressed="true" onclick="setGravityEnv('air', this)">Udara Normal (Ada Hambatan)</button>
+              <button type="button" class="chip" data-env="vacuum" aria-pressed="false" onclick="setGravityEnv('vacuum', this)">Ruang Hampa (Tanpa Udara)</button>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <svg id="gravity-svg" class="sim-svg" viewBox="0 0 600 280" role="img" aria-label="Simulasi benda jatuh karena gaya gravitasi">
+              <rect id="grav-sky" x="0" y="0" width="600" height="245" rx="12" fill="var(--sky-backdrop)" />
+              <!-- Height labels -->
+              <line x1="28" y1="30" x2="572" y2="30" stroke="var(--outline-variant)" stroke-dasharray="6 6" />
+              <text x="36" y="24" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Ketinggian Awal: 20 meter</text>
+              <rect x="0" y="245" width="600" height="35" rx="8" fill="var(--ground-fill)" />
+              <text x="300" y="267" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">Permukaan Tanah (Menuju Inti Bumi)</text>
+
+              <!-- Object A (Left) -->
+              <g id="grav-obj-a" transform="translate(190, 44)">
+                <circle cx="0" cy="0" r="18" fill="var(--primary)" />
+                <path d="M0 -18 Q4 -26 10 -24" stroke="var(--positive)" stroke-width="3" fill="none" stroke-linecap="round" />
+                <text id="grav-label-a" x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">Buah Apel</text>
+              </g>
+
+              <!-- Object B (Right) -->
+              <g id="grav-obj-b" transform="translate(410, 44)">
+                <ellipse cx="0" cy="0" rx="26" ry="12" fill="var(--positive)" />
+                <line x1="-22" y1="0" x2="22" y2="0" stroke="var(--surface-container-low)" stroke-width="2" />
+                <text id="grav-label-b" x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">Daun Lebar</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-drop-grav" onclick="runGravitySim()">
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+              <span>Jatuhkan Bersamaan!</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetGravitySim()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Naikkan Kembali</span>
+            </button>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="control-label" id="grav-name-a">Waktu Benda Kiri</span>
+              <span class="readout-num" id="grav-time-a">—</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label" id="grav-name-b">Waktu Benda Kanan</span>
+              <span class="readout-num" id="grav-time-b">—</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Hambatan Udara</span>
+              <span class="readout-num" id="grav-air-state">Aktif</span>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="gravity-feedback">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <span>Pilih pasangan benda dan kondisi udara, lalu sentuh <strong>Jatuhkan Bersamaan!</strong> untuk mengamati hasilnya.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI-GAME / KUIS EVALUASI SMARTBOARD -->
+    <section id="kuis-tantangan" aria-labelledby="judul-kuis" class="reveal">
+      <div class="quiz-card">
+        <div class="lab-header">
+          <div>
+            <span class="kicker">Evaluasi Seru Smartboard</span>
+            <h2 id="judul-kuis">Arena Tantangan Gaya: 8 Soal Berpikir Kritis</h2>
+          </div>
+          <div class="btn-row">
+            <span class="status-badge" id="quiz-progress-badge">Soal 1 dari 8</span>
+            <span class="status-badge done" id="quiz-score-badge">Skor: 0</span>
+          </div>
+        </div>
+
+        <div id="quiz-active-view" style="display: grid; gap: var(--space-lg);">
+          <div class="stage-box">
+            <span class="control-label" id="quiz-topic-tag">Topik 1 · Gaya Otot</span>
+            <h3 id="quiz-question-text" style="margin-top: var(--space-xs); margin-bottom: 0;">Memuat soal…</h3>
+          </div>
+
+          <div class="quiz-options" id="quiz-options-grid">
+            <!-- Options injected safely via JS -->
+          </div>
+
+          <div class="feedback-banner" id="quiz-feedback" style="display: none;">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span id="quiz-feedback-text"></span>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between;">
+            <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="handleGlobalReset(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset Semua Progres</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="nextQuizQuestion()" disabled>
+              <span>Soal Berikutnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" style="display: none; gap: var(--space-lg);">
+          <div class="feedback-banner success">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span id="quiz-final-title">Selamat! Kamu telah menyelesaikan Arena Tantangan Gaya.</span>
+          </div>
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="control-label">Jawaban Benar</span>
+              <span class="readout-num" id="quiz-final-score">0 / 8</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Nilai Kelas</span>
+              <span class="readout-num" id="quiz-final-percent">0%</span>
+            </div>
+            <div class="readout-tile">
+              <span class="control-label">Gelar Ilmuwan</span>
+              <span class="readout-num" id="quiz-final-rank" style="font-size: 1.2rem;">Ilmuwan Cilik</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="restartQuiz()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>Mainkan Kuis Lagi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP & SUMBER -->
+    <footer class="site-footer">
+      <h3>Ringkasan Belajar Bab 3</h3>
+      <p>
+        Gaya membantu manusia menggerakkan, menghentikan, mengubah arah, dan mengubah bentuk benda. Mengenal gaya otot, gaya gesek, gaya magnet, gaya pegas, dan gaya gravitasi Bumi memampukan kita memilih alat yang tepat—seperti troli, ban beralur, pelumas, kompas, ketapel, hingga parasut—untuk mengatasi tantangan sehari-hari.
+      </p>
+      <p class="muted" style="font-size: var(--label-size); margin-bottom: 0;">
+        Sumber materi: Buku Ilmu Pengetahuan Alam dan Sosial (IPAS) untuk SD Kelas IV (Amalia Fitri, dkk., Kemendikbudristek, 2021) Bab 3 "Gaya di Sekitar Kita" serta Modul Ajar Kurikulum Merdeka IPAS SD Kelas 4 SDN Sogaten (2024).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    var appState = {
+      completedLabs: [],
+      frictionRecords: { ice: null, ceramic: null, asphalt: null, grass: null },
+      sortedItems: {},
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswers: []
+    };
+
+    var frictionConfig = { surface: 'ice', push: 'med', weight: 'light' };
+    var frictionAnimating = false;
+    var frictionAnimId = null;
+
+    var magnetState = { leftNorthRight: true, rightNorthRight: true };
+    var selectedSortItemId = null;
+
+    var slingshotState = { pullPercent: 65, dragging: false, animating: false };
+    var slingshotAnimId = null;
+
+    var gravityConfig = { pair: 'apple-leaf', env: 'air' };
+    var gravityAnimating = false;
+    var gravityAnimId = null;
+
+    var SORTER_ITEMS = [
+      { id: 'paku', name: `Paku Besi`, type: `magnetis`, icon: `pin` },
+      { id: 'penggaris', name: `Penggaris Plastik`, type: `non-magnetis`, icon: `ruler` },
+      { id: 'klip', name: `Klip Kertas Baja`, type: `magnetis`, icon: `paperclip` },
+      { id: 'pensil', name: `Pensil Kayu`, type: `non-magnetis`, icon: `pencil` },
+      { id: 'sendok', name: `Sendok Baja`, type: `magnetis`, icon: `utensils` },
+      { id: 'penghapus', name: `Penghapus Karet`, type: `non-magnetis`, icon: `eraser` },
+      { id: 'kunci', name: `Kunci Besi`, type: `magnetis`, icon: `key` },
+      { id: 'kertas', name: `Potongan Kertas`, type: `non-magnetis`, icon: `file-text` }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        topic: `Topik 1 · Gaya Otot & Efisiensi`,
+        q: `Reva diminta memindahkan 50 batu bata ke atas truk. Cara mana yang paling tepat agar pekerjaan lebih mudah, efektif, dan efisien?`,
+        options: [
+          `Memindahkannya satu per satu dengan tangan kosong saja`,
+          `Memindahkannya menggunakan troli barang beroda`,
+          `Melempar batu bata dari kejauhan ke dalam truk`,
+          `Menunggu sampai batu bata berpindah sendiri`
+        ],
+        correct: 1,
+        explain: `Baik tangan kosong maupun troli sama-sama menggunakan gaya otot, namun troli barang memperkecil gaya gesek dengan tanah sehingga memindahkan 50 batu bata menjadi jauh lebih mudah, efektif, dan efisien.`
+      },
+      {
+        topic: `Topik 1 · Gaya Gesek`,
+        q: `Mengapa ban sepeda motor atau mobil dibuat beralur dan tidak dibiarkan halus?`,
+        options: [
+          `Agar tampilan ban terlihat lebih bagus dan mahal`,
+          `Untuk memperbesar gaya gesek dengan jalan agar tidak tergelincir`,
+          `Supaya gaya gesek hilang sama sekali saat hujan`,
+          `Agar kendaraan melayang di atas permukaan aspal`
+        ],
+        correct: 1,
+        explain: `Alur pada ban memperbesar gaya gesek saat bersentuhan dengan aspal jalan sehingga kendaraan tidak mudah tergelincir dan terhindar dari kecelakaan.`
+      },
+      {
+        topic: `Topik 1 · Memperkecil Gesekan`,
+        q: `Roda pagar rumah terasa seret dan berdecit saat didorong. Cara yang paling tepat untuk memperkecil gaya geseknya adalah…`,
+        options: [
+          `Menaburkan pasir kasar di jalur roda pagar`,
+          `Memberi oli atau pelumas pada roda pagar`,
+          `Menambah beban berat di atas pintu pagar`,
+          `Mengganti roda pagar dengan balok kayu persegi`
+        ],
+        correct: 1,
+        explain: `Pemberian oli atau pelumas melicinkan permukaan yang bergesekan sehingga gaya gesek menjadi lebih kecil dan pagar lebih mudah didorong.`
+      },
+      {
+        topic: `Topik 2 · Sifat Magnet`,
+        q: `Jika Kutub Utara magnet didekatkan dengan Kutub Utara magnet lainnya, apa yang akan terjadi?`,
+        options: [
+          `Kedua magnet akan langsung menempel sangat kuat`,
+          `Terjadi gaya tolak-menolak sehingga saling menjauh`,
+          `Salah satu magnet berubah menjadi benda plastik`,
+          `Kekuatan magnet berpindah seluruhnya ke bagian tengah`
+        ],
+        correct: 1,
+        explain: `Dua kutub magnet yang sama (Utara dengan Utara atau Selatan dengan Selatan) jika didekatkan akan menghasilkan gaya tolak-menolak.`
+      },
+      {
+        topic: `Topik 2 · Derek Elektromagnetik`,
+        q: `Urutan cara kerja magnet pada derek pengangkut besi tua yang benar adalah…`,
+        options: [
+          `Listrik dimatikan -> besi menempel -> listrik dialirkan`,
+          `Elektromagnet dialiri listrik -> besi menempel selama arus mengalir -> arus dimatikan agar besi terlepas`,
+          `Besi dilem terlebih dahulu -> derek ditarik memakai karet`,
+          `Besi tua dipanaskan dulu baru bisa ditarik oleh kayu`
+        ],
+        correct: 1,
+        explain: `Derek menggunakan elektromagnet yang dialiri arus listrik kuat sehingga besi tua menempel selama arus mengalir, lalu terlepas saat arus listrik dimatikan.`
+      },
+      {
+        topic: `Topik 3 · Benda Elastis & Gaya Pegas`,
+        q: `Pada pulpen mekanik, tombol ditekan untuk mengeluarkan atau memasukkan ujung tinta. Benda elastis di dalam pulpen tersebut adalah…`,
+        options: [
+          `Magnet batang kecil`,
+          `Per (pegas logam)`,
+          `Batu baterai kecil`,
+          `Potongan kertas tipis`
+        ],
+        correct: 1,
+        explain: `Per adalah benda elastis selain karet yang menghasilkan gaya pegas, banyak digunakan pada pulpen mekanik, timbangan, jok sepeda, dan kasur pegas.`
+      },
+      {
+        topic: `Topik 4 · Gaya Gravitasi & Hambatan Udara`,
+        q: `Saat dijatuhkan dari pohon pada ketinggian sama, daun lebar mendarat lebih lambat daripada buah apel karena…`,
+        options: [
+          `Daun tidak memiliki gaya gravitasi sama sekali`,
+          `Massa benda selalu menentukan cepat lambat jatuh`,
+          `Luas permukaan daun lebar memperbesar hambatan udara saat jatuh`,
+          `Buah apel menolak tarikan udara dari atas`
+        ],
+        correct: 2,
+        explain: `Massa tidak memengaruhi cepat lambatnya benda jatuh; faktor yang memengaruhi gerak jatuh adalah hambatan udara dan luas permukaan benda.`
+      },
+      {
+        topic: `Topik 4 · Aplikasi Parasut`,
+        q: `Mengapa seorang penerjun payung perlu mengembangkan parasutnya sebelum menyentuh tanah?`,
+        options: [
+          `Untuk memperbesar hambatan udara agar kecepatan jatuh melambat`,
+          `Agar penerjun bisa melayang selamanya ke luar angkasa`,
+          `Untuk menambah berat penerjun agar cepat sampai tanah`,
+          `Agar gaya gravitasi Bumi hilang di sekitar parasut`
+        ],
+        correct: 0,
+        explain: `Gaya gravitasi membuat penerjun jatuh semakin cepat ke bawah, sehingga parasut yang lebar dikembangkan untuk memperbesar hambatan udara dan memperlambat kecepatan jatuh.`
+      }
+    ];
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence failures gracefully
+      }
+    }
+
+    function markLabDone(labId, badgeId) {
+      if (appState.completedLabs.indexOf(labId) === -1) {
+        appState.completedLabs.push(labId);
+      }
+      var badge = document.getElementById(badgeId);
+      if (badge) {
+        badge.textContent = `Selesai Diuji`;
+        badge.classList.add('done');
+      }
+      updateGlobalProgressUI();
+      saveAppState();
+    }
+
+    function updateGlobalProgressUI() {
+      var count = appState.completedLabs.length;
+      var txt = document.getElementById('lab-progress-text');
+      var fill = document.getElementById('lab-progress-fill');
+      var wrap = document.getElementById('lab-progress-bar-wrap');
+      if (txt) txt.textContent = `${count} / 4 Lab Selesai`;
+      if (fill) fill.style.width = `${(count / 4) * 100}%`;
+      if (wrap) wrap.setAttribute('aria-valuenow', String(count));
+
+      var sortedCount = Object.keys(appState.sortedItems).length;
+      var magStat = document.getElementById('stat-magnet-score');
+      if (magStat) magStat.textContent = `${sortedCount}/8`;
+
+      var quizStat = document.getElementById('stat-quiz-score');
+      if (quizStat) quizStat.textContent = `${appState.quizScore}/8`;
+    }
+
+    /* =====================================================================
+       LAB 1: FRICTION SIMULATOR
+       ===================================================================== */
+    var SURFACE_PROPS = {
+      ice: { name: `Es Licin`, coef: 0.08, fill: `var(--surface-ice)`, level: `Sangat Kecil` },
+      ceramic: { name: `Keramik Halus`, coef: 0.22, fill: `var(--surface-ceramic)`, level: `Kecil` },
+      asphalt: { name: `Aspal Jalan`, coef: 0.48, fill: `var(--surface-asphalt)`, level: `Besar` },
+      grass: { name: `Rumput Kasar`, coef: 0.78, fill: `var(--surface-grass)`, level: `Sangat Besar` }
+    };
+
+    function setFrictionSurface(surface, btn) {
+      frictionConfig.surface = surface;
+      var row = btn.parentElement;
+      if (row) {
+        var btns = row.querySelectorAll('.chip');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', 'false');
+        }
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      resetFrictionSim();
+      drawFrictionTrackTexture();
+    }
+
+    function setFrictionPush(push, btn) {
+      frictionConfig.push = push;
+      var row = btn.parentElement;
+      if (row) {
+        var btns = row.querySelectorAll('.chip');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', 'false');
+        }
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      updateFrictionVectors(82);
+    }
+
+    function setFrictionWeight(weight, btn) {
+      frictionConfig.weight = weight;
+      var row = btn.parentElement;
+      if (row) {
+        var btns = row.querySelectorAll('.chip');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', 'false');
+        }
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      var body = document.getElementById('friction-ball-body');
+      if (body) {
+        body.setAttribute('fill', weight === 'heavy' ? 'var(--secondary)' : 'var(--primary)');
+        body.setAttribute('r', weight === 'heavy' ? '23' : '19');
+      }
+      updateFrictionVectors(82);
+    }
+
+    function drawFrictionTrackTexture() {
+      var bg = document.getElementById('friction-track-bg');
+      var tex = document.getElementById('friction-texture');
+      var props = SURFACE_PROPS[frictionConfig.surface];
+      if (bg && props) bg.setAttribute('fill', props.fill);
+      if (!tex) return;
+      tex.innerHTML = '';
+      var ns = 'http://www.w3.org/2000/svg';
+      if (frictionConfig.surface === 'asphalt' || frictionConfig.surface === 'grass') {
+        for (var x = 35; x < 605; x += 22) {
+          var mark = document.createElementNS(ns, 'line');
+          mark.setAttribute('x1', String(x));
+          mark.setAttribute('y1', frictionConfig.surface === 'grass' ? '125' : '137');
+          mark.setAttribute('x2', String(x + (frictionConfig.surface === 'grass' ? 3 : 8)));
+          mark.setAttribute('y2', frictionConfig.surface === 'grass' ? '119' : '137');
+          mark.setAttribute('stroke', frictionConfig.surface === 'grass' ? 'var(--positive)' : 'var(--surface-container-low)');
+          mark.setAttribute('stroke-width', '3');
+          mark.setAttribute('stroke-linecap', 'round');
+          tex.appendChild(mark);
+        }
+      } else if (frictionConfig.surface === 'ceramic') {
+        for (var cx = 60; cx < 600; cx += 60) {
+          var tile = document.createElementNS(ns, 'line');
+          tile.setAttribute('x1', String(cx));
+          tile.setAttribute('y1', '125');
+          tile.setAttribute('x2', String(cx));
+          tile.setAttribute('y2', '153');
+          tile.setAttribute('stroke', 'var(--outline-variant)');
+          tile.setAttribute('stroke-width', '2');
+          tex.appendChild(tile);
+        }
+      }
+    }
+
+    function updateFrictionVectors(ballX) {
+      var vecGroup = document.getElementById('friction-vectors');
+      var pushLine = document.getElementById('vec-push-line');
+      var pushHead = document.getElementById('vec-push-head');
+      var dragLine = document.getElementById('vec-drag-line');
+      var dragHead = document.getElementById('vec-drag-head');
+      if (!vecGroup || !pushLine || !pushHead || !dragLine || !dragHead) return;
+
+      vecGroup.setAttribute('transform', `translate(${ballX}, 98)`);
+      var pushLen = frictionConfig.push === 'low' ? 48 : (frictionConfig.push === 'med' ? 72 : 96);
+      pushLine.setAttribute('x2', String(pushLen));
+      pushHead.setAttribute('points', `${pushLen},-7 ${pushLen + 14},0 ${pushLen},7`);
+
+      var props = SURFACE_PROPS[frictionConfig.surface];
+      var weightMul = frictionConfig.weight === 'heavy' ? 1.25 : 1.0;
+      var dragLen = Math.min(54, Math.round(24 + props.coef * 28 * weightMul));
+      dragLine.setAttribute('x2', String(-dragLen));
+      dragHead.setAttribute('points', `${-dragLen},7 ${-dragLen - 14},14 ${-dragLen},21`);
+    }
+
+    function resetFrictionSim() {
+      cancelAnimationFrame(frictionAnimId);
+      frictionAnimating = false;
+      var ball = document.getElementById('friction-ball');
+      if (ball) ball.setAttribute('transform', 'translate(82, 102)');
+      updateFrictionVectors(82);
+      var distEl = document.getElementById('friction-dist-val');
+      var timeEl = document.getElementById('friction-time-val');
+      var lvlEl = document.getElementById('friction-level-val');
+      var props = SURFACE_PROPS[frictionConfig.surface];
+      if (distEl) distEl.textContent = `0,0 m`;
+      if (timeEl) timeEl.textContent = `0,0 dtk`;
+      if (lvlEl && props) lvlEl.textContent = props.level;
+    }
+
+    function runFrictionSim() {
+      if (frictionAnimating) return;
+      resetFrictionSim();
+      frictionAnimating = true;
+
+      var props = SURFACE_PROPS[frictionConfig.surface];
+      var baseDist = frictionConfig.push === 'low' ? 11.5 : (frictionConfig.push === 'med' ? 15.5 : 19.6);
+      var weightFactor = frictionConfig.weight === 'heavy' ? 0.78 : 1.0;
+      var frictionDrop = 1 - props.coef * 0.85;
+      var targetMeters = Math.max(2.2, Math.min(19.8, Number((baseDist * frictionDrop * weightFactor).toFixed(1))));
+      var durationSec = Number((1.1 + targetMeters * 0.11).toFixed(1));
+      var startX = 82;
+      var endX = startX + (targetMeters / 20) * 510;
+      var startTime = performance.now();
+
+      var ball = document.getElementById('friction-ball');
+      var spoke = document.getElementById('friction-ball-spoke');
+      var distEl = document.getElementById('friction-dist-val');
+      var timeEl = document.getElementById('friction-time-val');
+
+      function step(now) {
+        var elapsed = (now - startTime) / 1000;
+        var t = Math.min(1, elapsed / durationSec);
+        var eased = 1 - Math.pow(1 - t, 2.4);
+        var currX = startX + (endX - startX) * eased;
+        var rotDeg = (currX - startX) * 3.5;
+
+        if (ball) ball.setAttribute('transform', `translate(${currX.toFixed(1)}, 102)`);
+        if (spoke) spoke.setAttribute('transform', `rotate(${rotDeg.toFixed(1)})`);
+        updateFrictionVectors(currX);
+
+        if (distEl) distEl.textContent = `${(targetMeters * eased).toFixed(1).replace('.', ',')} m`;
+        if (timeEl) timeEl.textContent = `${(durationSec * t).toFixed(1).replace('.', ',')} dtk`;
+
+        if (t < 1) {
+          frictionAnimId = requestAnimationFrame(step);
+        } else {
+          frictionAnimating = false;
+          appState.frictionRecords[frictionConfig.surface] = targetMeters;
+          updateFrictionChart();
+          markLabDone('lab1', 'badge-lab-1');
+          var fb = document.getElementById('friction-feedback');
+          if (fb) {
+            fb.className = 'feedback-banner success';
+            fb.innerHTML = `<span>Di lintasan <strong>${props.name}</strong> (${frictionConfig.weight === 'heavy' ? 'bola berat' : 'bola ringan'}), bola menempuh <strong>${targetMeters.toFixed(1).replace('.', ',')} m</strong>. Semakin kasar &amp; berat, gaya gesek semakin besar!</span>`;
+          }
+        }
+      }
+      frictionAnimId = requestAnimationFrame(step);
+    }
+
+    function updateFrictionChart() {
+      var keys = ['ice', 'ceramic', 'asphalt', 'grass'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var val = appState.frictionRecords[k];
+        var bar = document.getElementById(`bar-${k}`);
+        var lbl = document.getElementById(`val-${k}`);
+        if (val !== null && bar && lbl) {
+          bar.style.width = `${Math.min(100, (val / 20) * 100)}%`;
+          lbl.textContent = `${val.toFixed(1).replace('.', ',')} m`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       LAB 2A: MAGNET POLES
+       ===================================================================== */
+    function renderMagnets(leftX, rightX) {
+      var ml = document.getElementById('magnet-left');
+      var mr = document.getElementById('magnet-right');
+      if (ml) ml.setAttribute('transform', `translate(${leftX}, 50)`);
+      if (mr) mr.setAttribute('transform', `translate(${rightX}, 50)`);
+
+      var lh1 = document.getElementById('mag-l-half1');
+      var lh2 = document.getElementById('mag-l-half2');
+      var lt1 = document.getElementById('mag-l-txt1');
+      var lt2 = document.getElementById('mag-l-txt2');
+      if (lh1 && lh2 && lt1 && lt2) {
+        lh1.setAttribute('fill', magnetState.leftNorthRight ? 'var(--magnet-south)' : 'var(--magnet-north)');
+        lh2.setAttribute('fill', magnetState.leftNorthRight ? 'var(--magnet-north)' : 'var(--magnet-south)');
+        lt1.textContent = magnetState.leftNorthRight ? 'S' : 'U';
+        lt2.textContent = magnetState.leftNorthRight ? 'U' : 'S';
+      }
+
+      var rh1 = document.getElementById('mag-r-half1');
+      var rh2 = document.getElementById('mag-r-half2');
+      var rt1 = document.getElementById('mag-r-txt1');
+      var rt2 = document.getElementById('mag-r-txt2');
+      if (rh1 && rh2 && rt1 && rt2) {
+        rh1.setAttribute('fill', magnetState.rightNorthRight ? 'var(--magnet-south)' : 'var(--magnet-north)');
+        rh2.setAttribute('fill', magnetState.rightNorthRight ? 'var(--magnet-north)' : 'var(--magnet-south)');
+        rt1.textContent = magnetState.rightNorthRight ? 'S' : 'U';
+        rt2.textContent = magnetState.rightNorthRight ? 'U' : 'S';
+      }
+    }
+
+    function flipMagnet(side) {
+      if (side === 'left') magnetState.leftNorthRight = !magnetState.leftNorthRight;
+      if (side === 'right') magnetState.rightNorthRight = !magnetState.rightNorthRight;
+      renderMagnets(50, 300);
+
+      var leftFacing = magnetState.leftNorthRight ? 'U' : 'S';
+      var rightFacing = magnetState.rightNorthRight ? 'S' : 'U';
+      var fb = document.getElementById('magnet-pole-feedback');
+      if (fb) {
+        fb.className = 'feedback-banner';
+        fb.innerHTML = `<span>Kutub berhadapan sekarang: <strong>${leftFacing}</strong> dan <strong>${rightFacing}</strong>. Sentuh <strong>Dekatkan Magnet!</strong> untuk mengujinya.</span>`;
+      }
+    }
+
+    function testMagnetPoles() {
+      var leftFacing = magnetState.leftNorthRight ? 'U' : 'S';
+      var rightFacing = magnetState.rightNorthRight ? 'S' : 'U';
+      var attract = leftFacing !== rightFacing;
+      var fb = document.getElementById('magnet-pole-feedback');
+      var lines = document.getElementById('magnet-field-lines');
+
+      if (attract) {
+        renderMagnets(108, 242);
+        if (lines) lines.setAttribute('opacity', '0.85');
+        if (fb) {
+          fb.className = 'feedback-banner success';
+          fb.innerHTML = `<span><strong>Tarik-menarik!</strong> Kutub ${leftFacing} dan ${rightFacing} berbeda jenis sehingga saling menarik mendekat dan menempel.</span>`;
+        }
+      } else {
+        renderMagnets(22, 328);
+        if (lines) lines.setAttribute('opacity', '0.2');
+        if (fb) {
+          fb.className = 'feedback-banner warn';
+          fb.innerHTML = `<span><strong>Tolak-menolak!</strong> Kutub ${leftFacing} dan ${rightFacing} sejenis sehingga saling mendorong menjauh.</span>`;
+        }
+      }
+      markLabDone('lab2', 'badge-lab-2a');
+    }
+
+    /* =====================================================================
+       LAB 2B: MAGNETIC SORTER
+       ===================================================================== */
+    function renderSorterUI() {
+      var grid = document.getElementById('sorter-items-grid');
+      var magTags = document.getElementById('bin-magnetis-tags');
+      var nonTags = document.getElementById('bin-non-tags');
+      var badge = document.getElementById('badge-lab-2b');
+      if (!grid || !magTags || !nonTags) return;
+
+      grid.innerHTML = '';
+      magTags.innerHTML = '';
+      nonTags.innerHTML = '';
+
+      var sortedCount = 0;
+      for (var i = 0; i < SORTER_ITEMS.length; i++) {
+        var item = SORTER_ITEMS[i];
+        var sortedBin = appState.sortedItems[item.id];
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sort-item-btn';
+        if (selectedSortItemId === item.id) btn.classList.add('selected');
+        if (sortedBin) {
+          btn.classList.add('sorted-ok');
+          btn.disabled = true;
+          sortedCount++;
+          var tag = document.createElement('span');
+          tag.className = 'mini-tag';
+          tag.textContent = item.name;
+          if (sortedBin === 'magnetis') magTags.appendChild(tag);
+          else nonTags.appendChild(tag);
+        } else {
+          btn.setAttribute('onclick', `selectSortItem('${item.id}')`);
+        }
+
+        btn.innerHTML = `<i data-lucide="${item.icon}" aria-hidden="true"></i><span>${item.name}</span>`;
+        grid.appendChild(btn);
+      }
+
+      if (badge) {
+        badge.textContent = `${sortedCount} / 8 Terpilah`;
+        if (sortedCount === 8) badge.classList.add('done');
+        else badge.classList.remove('done');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      updateGlobalProgressUI();
+    }
+
+    function selectSortItem(id) {
+      selectedSortItemId = id;
+      renderSorterUI();
+      var found = null;
+      for (var i = 0; i < SORTER_ITEMS.length; i++) {
+        if (SORTER_ITEMS[i].id === id) found = SORTER_ITEMS[i];
+      }
+      var fb = document.getElementById('sorter-feedback');
+      if (fb && found) {
+        fb.className = 'feedback-banner';
+        fb.innerHTML = `<span>Kamu memilih <strong>${found.name}</strong>. Sekarang ketuk keranjang <strong>Magnetis</strong> atau <strong>Non-Magnetis</strong>!</span>`;
+      }
+    }
+
+    function placeInBin(binType) {
+      var fb = document.getElementById('sorter-feedback');
+      if (!selectedSortItemId) {
+        if (fb) {
+          fb.className = 'feedback-banner warn';
+          fb.innerHTML = `<span>Ketuk salah satu benda dulu sebelum memilih keranjang.</span>`;
+        }
+        return;
+      }
+
+      var item = null;
+      for (var i = 0; i < SORTER_ITEMS.length; i++) {
+        if (SORTER_ITEMS[i].id === selectedSortItemId) item = SORTER_ITEMS[i];
+      }
+      if (!item) return;
+
+      if (item.type === binType) {
+        appState.sortedItems[item.id] = binType;
+        selectedSortItemId = null;
+        renderSorterUI();
+        if (fb) {
+          fb.className = 'feedback-banner success';
+          fb.innerHTML = `<span>Benar! <strong>${item.name}</strong> adalah benda <strong>${binType === 'magnetis' ? 'Magnetis (ditarik magnet)' : 'Non-Magnetis (tidak ditarik magnet)'}</strong>.</span>`;
+        }
+        if (Object.keys(appState.sortedItems).length === SORTER_ITEMS.length) {
+          markLabDone('lab2', 'badge-lab-2a');
+        }
+        saveAppState();
+      } else {
+        if (fb) {
+          fb.className = 'feedback-banner error';
+          fb.innerHTML = `<span>Belum tepat! Coba perhatikan bahan pembuat <strong>${item.name}</strong>—apakah terbuat dari besi/baja atau bukan?</span>`;
+        }
+      }
+    }
+
+    function resetMagnetSorter() {
+      appState.sortedItems = {};
+      selectedSortItemId = null;
+      renderSorterUI();
+      var fb = document.getElementById('sorter-feedback');
+      if (fb) {
+        fb.className = 'feedback-banner';
+        fb.innerHTML = `<span>Pemilah diulang. Ketuk satu benda untuk mulai memilah lagi.</span>`;
+      }
+      saveAppState();
+    }
+
+    /* =====================================================================
+       LAB 3: SLINGSHOT ELASTICITY SIMULATOR
+       ===================================================================== */
+    function updateSlingshotGeometry(pullPercent) {
+      slingshotState.pullPercent = Math.max(15, Math.min(100, pullPercent));
+      var p = slingshotState.pullPercent / 100;
+      var bx = 165 - p * 105;
+      var by = 112 + p * 34;
+
+      var ball = document.getElementById('slingshot-ball');
+      var b1 = document.getElementById('band-back');
+      var b2 = document.getElementById('band-front');
+      var guide = document.getElementById('slingshot-guide');
+      if (ball) {
+        ball.setAttribute('cx', bx.toFixed(1));
+        ball.setAttribute('cy', by.toFixed(1));
+      }
+      if (b1) {
+        b1.setAttribute('x2', bx.toFixed(1));
+        b1.setAttribute('y2', by.toFixed(1));
+      }
+      if (b2) {
+        b2.setAttribute('x2', bx.toFixed(1));
+        b2.setAttribute('y2', by.toFixed(1));
+      }
+      if (guide) {
+        var estDistPx = 110 + p * 340;
+        var apexY = Math.max(16, 120 - p * 95);
+        guide.setAttribute('d', `M ${bx.toFixed(1)} ${by.toFixed(1)} Q ${(bx + estDistPx * 0.5).toFixed(1)} ${apexY.toFixed(1)} ${(165 + estDistPx).toFixed(1)} 180`);
+      }
+
+      var stretchEl = document.getElementById('sling-stretch-val');
+      var forceEl = document.getElementById('sling-force-val');
+      if (stretchEl) stretchEl.textContent = `${Math.round(slingshotState.pullPercent)}%`;
+      if (forceEl) forceEl.textContent = `${Math.round(slingshotState.pullPercent * 0.2)} N`;
+    }
+
+    function setSlingshotPreset(pct, btn) {
+      if (slingshotState.animating) return;
+      var row = btn.parentElement;
+      if (row) {
+        var chips = row.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', 'false');
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      updateSlingshotGeometry(pct);
+    }
+
+    function resetSlingshot() {
+      cancelAnimationFrame(slingshotAnimId);
+      slingshotState.animating = false;
+      updateSlingshotGeometry(slingshotState.pullPercent);
+      var distEl = document.getElementById('sling-dist-val');
+      if (distEl) distEl.textContent = `—`;
+    }
+
+    function launchSlingshot() {
+      if (slingshotState.animating) return;
+      slingshotState.animating = true;
+
+      var p = slingshotState.pullPercent / 100;
+      var startX = 165 - p * 105;
+      var startY = 112 + p * 34;
+      var meters = Number((2.2 + p * 10.6).toFixed(1));
+      var endX = 165 + (meters / 12) * 405;
+      var peakY = Math.max(18, 120 - p * 98);
+      var duration = 0.75 + p * 0.45;
+      var startTime = performance.now();
+
+      var ball = document.getElementById('slingshot-ball');
+      var b1 = document.getElementById('band-back');
+      var b2 = document.getElementById('band-front');
+      var distEl = document.getElementById('sling-dist-val');
+
+      function step(now) {
+        var t = Math.min(1, ((now - startTime) / 1000) / duration);
+        // Snap rubber bands back quickly to rest
+        if (t < 0.2 && b1 && b2) {
+          var restMix = t / 0.2;
+          var rx = startX + (165 - startX) * restMix;
+          var ry = startY + (110 - startY) * restMix;
+          b1.setAttribute('x2', rx.toFixed(1));
+          b1.setAttribute('y2', ry.toFixed(1));
+          b2.setAttribute('x2', rx.toFixed(1));
+          b2.setAttribute('y2', ry.toFixed(1));
+        } else if (b1 && b2) {
+          b1.setAttribute('x2', '165');
+          b1.setAttribute('y2', '110');
+          b2.setAttribute('x2', '165');
+          b2.setAttribute('y2', '110');
+        }
+
+        // Quadratic Bezier flight
+        var mt = 1 - t;
+        var midX = (startX + endX) * 0.5;
+        var x = mt * mt * startX + 2 * mt * t * midX + t * t * endX;
+        var y = mt * mt * startY + 2 * mt * t * peakY + t * t * 180;
+        if (ball) {
+          ball.setAttribute('cx', x.toFixed(1));
+          ball.setAttribute('cy', y.toFixed(1));
+        }
+        if (distEl) distEl.textContent = `${(meters * t).toFixed(1).replace('.', ',')} m`;
+
+        if (t < 1) {
+          slingshotAnimId = requestAnimationFrame(step);
+        } else {
+          slingshotState.animating = false;
+          markLabDone('lab3', 'badge-lab-3');
+          var fb = document.getElementById('slingshot-feedback');
+          if (fb) {
+            fb.className = 'feedback-banner success';
+            fb.innerHTML = `<span>Peluru terlontar sejauh <strong>${meters.toFixed(1).replace('.', ',')} meter</strong>! Semakin kuat karet elastis ditarik, semakin besar gaya dorong pegas saat dilepaskan.</span>`;
+          }
+        }
+      }
+      slingshotAnimId = requestAnimationFrame(step);
+    }
+
+    function initSlingshotPointer() {
+      var svg = document.getElementById('slingshot-svg');
+      if (!svg) return;
+
+      function pointerToPull(ev) {
+        var rect = svg.getBoundingClientRect();
+        var scaleX = 640 / rect.width;
+        var svgX = (ev.clientX - rect.left) * scaleX;
+        var pullPx = Math.max(18, Math.min(110, 165 - svgX));
+        return Math.round((pullPx / 105) * 100);
+      }
+
+      svg.addEventListener('pointerdown', function(ev) {
+        if (slingshotState.animating) return;
+        slingshotState.dragging = true;
+        if (svg.setPointerCapture) svg.setPointerCapture(ev.pointerId);
+        updateSlingshotGeometry(pointerToPull(ev));
+      });
+
+      svg.addEventListener('pointermove', function(ev) {
+        if (!slingshotState.dragging) return;
+        updateSlingshotGeometry(pointerToPull(ev));
+      });
+
+      svg.addEventListener('pointerup', function() {
+        if (!slingshotState.dragging) return;
+        slingshotState.dragging = false;
+        launchSlingshot();
+      });
+    }
+
+    /* =====================================================================
+       LAB 4: GRAVITY & AIR RESISTANCE SIMULATOR
+       ===================================================================== */
+    var GRAVITY_PAIRS = {
+      'apple-leaf': {
+        aName: `Buah Apel`, bName: `Daun Lebar`,
+        aAirSec: 2.0, bAirSec: 4.3, vacSec: 2.0,
+        note: `Di udara normal, luas permukaan daun lebar memperbesar hambatan udara sehingga jatuh lebih lambat daripada apel. Di ruang hampa, keduanya jatuh bersamaan!`
+      },
+      'paper': {
+        aName: `Kertas Remas`, bName: `Kertas Datar`,
+        aAirSec: 2.1, bAirSec: 4.6, vacSec: 2.0,
+        note: `Massa keduanya sama persis! Namun kertas datar berpermukaan lebih luas sehingga mengalami hambatan udara jauh lebih besar.`
+      },
+      'chute': {
+        aName: `Terjun Bebas`, bName: `Parasut Terbuka`,
+        aAirSec: 1.9, bAirSec: 4.8, vacSec: 2.0,
+        note: `Parasut terbuka menangkap udara dengan luas permukaan besar untuk memperlambat laju jatuh akibat gaya gravitasi Bumi.`
+      }
+    };
+
+    function renderGravityObjects(yA, yB) {
+      var objA = document.getElementById('grav-obj-a');
+      var objB = document.getElementById('grav-obj-b');
+      var pair = GRAVITY_PAIRS[gravityConfig.pair];
+      if (!objA || !objB || !pair) return;
+
+      objA.setAttribute('transform', `translate(190, ${yA})`);
+      objB.setAttribute('transform', `translate(410, ${yB})`);
+
+      if (gravityConfig.pair === 'apple-leaf') {
+        objA.innerHTML = `<circle cx="0" cy="0" r="18" fill="var(--primary)" /><path d="M0 -18 Q4 -26 10 -24" stroke="var(--positive)" stroke-width="3" fill="none" stroke-linecap="round" /><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.aName}</text>`;
+        objB.innerHTML = `<ellipse cx="0" cy="0" rx="26" ry="12" fill="var(--positive)" /><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--surface-container-low)" stroke-width="2" /><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.bName}</text>`;
+      } else if (gravityConfig.pair === 'paper') {
+        objA.innerHTML = `<circle cx="0" cy="0" r="15" fill="var(--secondary)" /><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.aName}</text>`;
+        objB.innerHTML = `<rect x="-28" y="-8" width="56" height="16" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" /><text x="0" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.bName}</text>`;
+      } else {
+        objA.innerHTML = `<circle cx="0" cy="-6" r="10" fill="var(--primary)" /><rect x="-8" y="4" width="16" height="16" rx="4" fill="var(--secondary)" /><text x="0" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.aName}</text>`;
+        objB.innerHTML = `<path d="M-32 -4 Q0 -34 32 -4 Z" fill="var(--tertiary)" /><line x1="-28" y1="-4" x2="0" y2="14" stroke="var(--outline)" stroke-width="2" /><line x1="28" y1="-4" x2="0" y2="14" stroke="var(--outline)" stroke-width="2" /><circle cx="0" cy="16" r="7" fill="var(--primary)" /><text x="0" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${pair.bName}</text>`;
+      }
+    }
+
+    function setGravityPair(pair, btn) {
+      gravityConfig.pair = pair;
+      var row = btn.parentElement;
+      if (row) {
+        var chips = row.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', 'false');
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      resetGravitySim();
+    }
+
+    function setGravityEnv(env, btn) {
+      gravityConfig.env = env;
+      var row = btn.parentElement;
+      if (row) {
+        var chips = row.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', 'false');
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      var sky = document.getElementById('grav-sky');
+      var airLbl = document.getElementById('grav-air-state');
+      if (sky) sky.setAttribute('fill', env === 'vacuum' ? 'var(--surface-container-high)' : 'var(--sky-backdrop)');
+      if (airLbl) airLbl.textContent = env === 'vacuum' ? `Tidak Ada (Hampa)` : `Aktif`;
+      resetGravitySim();
+    }
+
+    function resetGravitySim() {
+      cancelAnimationFrame(gravityAnimId);
+      gravityAnimating = false;
+      var pair = GRAVITY_PAIRS[gravityConfig.pair];
+      var nA = document.getElementById('grav-name-a');
+      var nB = document.getElementById('grav-name-b');
+      var tA = document.getElementById('grav-time-a');
+      var tB = document.getElementById('grav-time-b');
+      if (nA && pair) nA.textContent = `Waktu ${pair.aName}`;
+      if (nB && pair) nB.textContent = `Waktu ${pair.bName}`;
+      if (tA) tA.textContent = `—`;
+      if (tB) tB.textContent = `—`;
+      renderGravityObjects(44, 44);
+    }
+
+    function runGravitySim() {
+      if (gravityAnimating) return;
+      resetGravitySim();
+      gravityAnimating = true;
+
+      var pair = GRAVITY_PAIRS[gravityConfig.pair];
+      var durA = gravityConfig.env === 'vacuum' ? pair.vacSec : pair.aAirSec;
+      var durB = gravityConfig.env === 'vacuum' ? pair.vacSec : pair.bAirSec;
+      var maxDur = Math.max(durA, durB);
+      var startY = 44;
+      var endY = 222;
+      var startTime = performance.now();
+
+      var tA = document.getElementById('grav-time-a');
+      var tB = document.getElementById('grav-time-b');
+
+      function step(now) {
+        var elapsed = (now - startTime) / 1000;
+        var pA = Math.min(1, elapsed / durA);
+        var pB = Math.min(1, elapsed / durB);
+
+        var yA = startY + (endY - startY) * (pA * pA);
+        var yB = startY + (endY - startY) * (gravityConfig.env === 'air' ? Math.pow(pB, 1.35) : pB * pB);
+
+        renderGravityObjects(yA.toFixed(1), yB.toFixed(1));
+        if (tA) tA.textContent = `${Math.min(durA, elapsed).toFixed(1).replace('.', ',')} dtk`;
+        if (tB) tB.textContent = `${Math.min(durB, elapsed).toFixed(1).replace('.', ',')} dtk`;
+
+        if (elapsed < maxDur) {
+          gravityAnimId = requestAnimationFrame(step);
+        } else {
+          gravityAnimating = false;
+          markLabDone('lab4', 'badge-lab-4');
+          var fb = document.getElementById('gravity-feedback');
+          if (fb) {
+            fb.className = 'feedback-banner success';
+            fb.innerHTML = `<span>${pair.note}</span>`;
+          }
+        }
+      }
+      gravityAnimId = requestAnimationFrame(step);
+    }
+
+    /* =====================================================================
+       INTERACTIVE SMARTBOARD QUIZ
+       ===================================================================== */
+    function renderQuizQuestion() {
+      var activeView = document.getElementById('quiz-active-view');
+      var summaryView = document.getElementById('quiz-summary-view');
+      var progBadge = document.getElementById('quiz-progress-badge');
+      var scoreBadge = document.getElementById('quiz-score-badge');
+
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        if (activeView) activeView.style.display = 'none';
+        if (summaryView) summaryView.style.display = 'grid';
+        showQuizSummary();
+        return;
+      }
+
+      if (activeView) activeView.style.display = 'grid';
+      if (summaryView) summaryView.style.display = 'none';
+
+      var qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      if (progBadge) progBadge.textContent = `Soal ${appState.quizIndex + 1} dari ${QUIZ_QUESTIONS.length}`;
+      if (scoreBadge) scoreBadge.textContent = `Skor: ${appState.quizScore}`;
+
+      var topicEl = document.getElementById('quiz-topic-tag');
+      var qTextEl = document.getElementById('quiz-question-text');
+      var optsGrid = document.getElementById('quiz-options-grid');
+      var fb = document.getElementById('quiz-feedback');
+      var nextBtn = document.getElementById('btn-quiz-next');
+
+      if (topicEl) topicEl.textContent = qObj.topic;
+      if (qTextEl) qTextEl.textContent = qObj.q;
+      if (fb) fb.style.display = 'none';
+      if (nextBtn) nextBtn.disabled = true;
+
+      if (!optsGrid) return;
+      optsGrid.innerHTML = '';
+      var letters = ['A', 'B', 'C', 'D'];
+      var alreadyAnswered = appState.quizAnswers[appState.quizIndex] !== undefined;
+
+      for (var i = 0; i < qObj.options.length; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.setAttribute('onclick', `answerQuiz(${i})`);
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${qObj.options[i]}</span>`;
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          if (i === qObj.correct) btn.classList.add('correct');
+          else if (i === appState.quizAnswers[appState.quizIndex]) btn.classList.add('wrong');
+        }
+        optsGrid.appendChild(btn);
+      }
+
+      if (alreadyAnswered && fb && nextBtn) {
+        var picked = appState.quizAnswers[appState.quizIndex];
+        var isRight = picked === qObj.correct;
+        fb.style.display = 'flex';
+        fb.className = isRight ? 'feedback-banner success' : 'feedback-banner error';
+        var fbTxt = document.getElementById('quiz-feedback-text');
+        if (fbTxt) fbTxt.textContent = (isRight ? `Tepat sekali! ` : `Kurang tepat. `) + qObj.explain;
+        nextBtn.disabled = false;
+      }
+    }
+
+    function answerQuiz(optIndex) {
+      if (appState.quizAnswers[appState.quizIndex] !== undefined) return;
+      var qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      appState.quizAnswers[appState.quizIndex] = optIndex;
+      if (optIndex === qObj.correct) {
+        appState.quizScore += 1;
+      }
+      updateGlobalProgressUI();
+      saveAppState();
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIndex += 1;
+      saveAppState();
+      renderQuizQuestion();
+    }
+
+    function showQuizSummary() {
+      var sEl = document.getElementById('quiz-final-score');
+      var pEl = document.getElementById('quiz-final-percent');
+      var rEl = document.getElementById('quiz-final-rank');
+      var tEl = document.getElementById('quiz-final-title');
+      var score = appState.quizScore;
+      var pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+
+      if (sEl) sEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (pEl) pEl.textContent = `${pct}%`;
+
+      var rank = `Penjelajah Gaya Pemula`;
+      if (score >= 7) rank = `Maestro Gaya IPAS!`;
+      else if (score >= 5) rank = `Peneliti Cerdas`;
+      if (rEl) rEl.textContent = rank;
+      if (tEl) tEl.textContent = `Hebat! Skor kelas mencapai ${score} dari ${QUIZ_QUESTIONS.length} soal (${pct}%).`;
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswers = [];
+      updateGlobalProgressUI();
+      saveAppState();
+      renderQuizQuestion();
+    }
+
+    function handleGlobalReset(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Ketuk Sekali Lagi untuk Reset</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Semua Progres</span>`;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+
+      appState = {
+        completedLabs: [],
+        frictionRecords: { ice: null, ceramic: null, asphalt: null, grass: null },
+        sortedItems: {},
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswers: []
+      };
+      var badges = ['badge-lab-1', 'badge-lab-2a', 'badge-lab-3', 'badge-lab-4'];
+      for (var i = 0; i < badges.length; i++) {
+        var b = document.getElementById(badges[i]);
+        if (b) {
+          b.textContent = `Belum Diuji`;
+          b.classList.remove('done');
+        }
+      }
+      var keys = ['ice', 'ceramic', 'asphalt', 'grass'];
+      for (var k = 0; k < keys.length; k++) {
+        var bar = document.getElementById(`bar-${keys[k]}`);
+        var lbl = document.getElementById(`val-${keys[k]}`);
+        if (bar) bar.style.width = '0%';
+        if (lbl) lbl.textContent = `—`;
+      }
+      resetFrictionSim();
+      resetMagnetSorter();
+      resetSlingshot();
+      resetGravitySim();
+      restartQuiz();
+      updateGlobalProgressUI();
+      saveAppState();
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL & BOOTSTRAP
+       ===================================================================== */
+    function initScrollReveal() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < reveals.length; i++) reveals[i].classList.add('visible');
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries, obs) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add('visible');
+            obs.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (var k = 0; k < reveals.length; k++) {
+        observer.observe(reveals[k]);
+      }
+    }
+
+    async function bootstrapApp() {
+      drawFrictionTrackTexture();
+      updateFrictionVectors(82);
+      renderMagnets(50, 300);
+      updateSlingshotGeometry(65);
+      initSlingshotPointer();
+      renderGravityObjects(44, 44);
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedLabs)) appState.completedLabs = saved.completedLabs;
+            if (saved.frictionRecords) appState.frictionRecords = saved.frictionRecords;
+            if (saved.sortedItems) appState.sortedItems = saved.sortedItems;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (typeof saved.quizScore === 'number') appState.quizScore = saved.quizScore;
+            if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Proceed with clean state
+      }
+
+      if (appState.completedLabs.indexOf('lab1') !== -1) markLabDone('lab1', 'badge-lab-1');
+      if (appState.completedLabs.indexOf('lab2') !== -1) markLabDone('lab2', 'badge-lab-2a');
+      if (appState.completedLabs.indexOf('lab3') !== -1) markLabDone('lab3', 'badge-lab-3');
+      if (appState.completedLabs.indexOf('lab4') !== -1) markLabDone('lab4', 'badge-lab-4');
+
+      updateFrictionChart();
+      renderSorterUI();
+      renderQuizQuestion();
+      updateGlobalProgressUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
